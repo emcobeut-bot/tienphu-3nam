@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nhật Tiến × Phú | 3 Năm Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --lime: #1ed760;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --orange: #f97316;
+      --cyan: #06b6d4;
+      --yellow: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #000;
+      color: #fff;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 880px;
+      background: var(--bg-dark);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    @media (min-width: 500px) {
+      .app-shell {
+        height: 92dvh;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    /* Progress Bars */
+    .progress-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 14px 14px 10px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.72), transparent);
+    }
+
+    .progress-bars {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .bar-track {
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      border-radius: 99px;
+      transition: width 0.1s linear;
+    }
+
+    .bar-track.done .bar-fill {
+      width: 100%;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+    }
+
+    .audio-btn {
+      position: relative;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Touch Navigation Zones */
+    .tap-zone {
+      position: absolute;
+      top: 56px;
+      bottom: 70px;
+      z-index: 25;
+      width: 34%;
+    }
+    .tap-left { left: 0; }
+    .tap-right { right: 0; width: 66%; }
+
+    /* Slides */
+    .slides-wrapper {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 66px 20px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Themes */
+    .theme-1 {
+      background: radial-gradient(circle at 80% 15%, #1ed760 0%, #065f46 42%, #09090b 92%);
+    }
+    .theme-2 {
+      background: radial-gradient(circle at 15% 20%, #f97316 0%, #9a3412 45%, #09090b 95%);
+    }
+    .theme-3 {
+      background: radial-gradient(circle at 85% 20%, #8b5cf6 0%, #3b0764 48%, #09090b 95%);
+    }
+    .theme-4 {
+      background: radial-gradient(circle at 20% 80%, #ec4899 0%, #831843 45%, #09090b 95%);
+    }
+    .theme-5 {
+      background: radial-gradient(circle at 80% 25%, #06b6d4 0%, #164e63 45%, #09090b 95%);
+    }
+    .theme-6 {
+      background: radial-gradient(circle at 20% 20%, #eab308 0%, #713f12 45%, #09090b 95%);
+    }
+    .theme-7 {
+      background: conic-gradient(from 140deg at 50% 30%, #1ed760, #06b6d4, #8b5cf6, #ec4899, #1ed760);
+    }
+    .theme-7::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.78);
+      z-index: 0;
+    }
+    .theme-8 {
+      background: radial-gradient(circle at 50% 15%, #22c55e 0%, #0f172a 55%, #09090b 100%);
+    }
+
+    .slide > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .big-title {
+      font-family: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(28px, 7.2vw, 36px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .highlight-lime { color: var(--lime); }
+    .highlight-yellow { color: var(--yellow); }
+    .highlight-cyan { color: #67e8f9; }
+    .highlight-pink { color: #f9a8d4; }
+
+    .lead-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Photo Frames */
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      margin: 12px 0;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-photo-wrap img,
+    .duo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .duo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .duo-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .duo-card span {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Glass Cards & Chips */
+    .glass-box {
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Glitch Overflow Counter (Slide 3) */
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .stat-card {
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 13px 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--lime);
+      margin-top: 2px;
+    }
+
+    .stat-card.glitch-mode {
+      border-color: #ef4444;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
+      animation: shakeHard 0.28s infinite;
+    }
+
+    .stat-card.glitch-mode .stat-val {
+      color: #f87171;
+      text-shadow: 2px 0 #38bdf8, -2px 0 #facc15;
+    }
+
+    @keyframes shakeHard {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -1px); }
+    }
+
+    /* Meme Dictionary (Slide 4) */
+    .meme-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .meme-item {
+      position: relative;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 15px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .meme-item:active {
+      transform: scale(0.96);
+      background: rgba(236, 72, 153, 0.32);
+    }
+
+    .meme-word {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .meme-desc {
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    /* Award Badge (Slide 7) */
+    .award-trophy {
+      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      border-radius: 24px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(250, 204, 21, 0.22);
+    }
+
+    .trophy-icon {
+      font-size: 46px;
+      margin-bottom: 6px;
+      display: inline-block;
+      animation: floatBob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Final Mini Gallery (Slide 8) */
+    .mini-gallery {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+      position: relative;
+      z-index: 30;
+    }
+
+    .mini-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .action-bar {
+      position: relative;
+      z-index: 35;
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--lime);
+      color: #052e16;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .footer-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.65);
+      padding-top: 6px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 78dvh;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .lightbox-close {
+      margin-top: 14px;
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Header & Progress -->
+    <div class="progress-header">
+      <div class="progress-bars" id="progressBars"></div>
+      <div class="top-meta">
+        <div class="brand-pill">
+          <span class="dot-live"></span>
+          <span>TIẾN × PHÚ WRAPPED</span>
+        </div>
+        <button class="audio-btn" id="audioToggle">🔇 Bật nhạc chill</button>
+      </div>
+    </div>
+
+    <!-- Tap Zones -->
+    <div class="tap-zone tap-left" id="tapLeft"></div>
+    <div class="tap-zone tap-right" id="tapRight"></div>
+
+    <div class="slides-wrapper">
+      <!-- SLIDE 1: COVER -->
+      <section class="slide theme-1 active" data-index="0">
+        <div>
+          <span class="eyebrow">3 NĂM TÌNH ANH EM • SPECIAL EDITION</span>
+          <h1 class="big-title">NHẬT TIẾN <span class="highlight-lime">×</span> PHÚ</h1>
+          <p class="lead-text">Một chiếc tổng kết độc quyền dành riêng cho thằng bạn thân đã cùng nhau quậy banh từ năm lớp 8 tới tận bây giờ.</p>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img src="anh1.jpg" alt="Phú" onerror="this.style.opacity='0.2'" />
+          <div class="photo-badge">
+            <span>Nhân vật chính: Phú ("Chú Phó")</span>
+            <span style="color:#1ed760;">● 3 NĂM</span>
+          </div>
+        </div>
+
+        <div class="footer-hint">Chạm bên phải màn hình để mở khóa kỷ niệm 👉</div>
+      </section>
+
+      <!-- SLIDE 2: TIMELINE & QUÁN TỦ -->
+      <section class="slide theme-2" data-index="1">
+        <div>
+          <span class="eyebrow">CỘT MỐC KHỞI ĐẦU</span>
+          <h2 class="big-title">TỪ CUỐI LỚP 8 <span class="highlight-yellow">(THÁNG 10/2024)</span></h2>
+          <p class="lead-text">Không cần nhớ chính xác từng ngày, chỉ biết từ cái thuở cuối năm lớp 8 đó, hai thằng chính thức nhập hội và dính nhau như sam tới giờ.</p>
+        </div>
+
+        <div class="duo-grid">
+          <div class="duo-card">
+            <img src="anh2.jpg" alt="Công viên" onerror="this.style.opacity='0.2'" />
+            <span>Hóng gió công viên</span>
+          </div>
+          <div class="duo-card">
+            <img src="anh4.jpg" alt="Quán quen" onerror="this.style.opacity='0.2'" />
+            <span>Tụ điểm quen thuộc</span>
+          </div>
+        </div>
+
+        <div class="glass-box">
+          <div style="font-size:12px;font-weight:800;color:#fed7aa;text-transform:uppercase;">📍 Bản đồ "đóng đô" của 2 anh em</div>
+          <div class="chip-row">
+            <span class="chip">🧋 Ngân Trà</span>
+            <span class="chip">🥤 Peo</span>
+            <span class="chip">🍵 Tiệm Trà 1998</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: STATS & OVERFLOW GLITCH -->
+      <section class="slide theme-3" data-index="2">
+        <div>
+          <span class="eyebrow">THỐNG KÊ CÀY CUỐC</span>
+          <h2 class="big-title">HỆ THỐNG <span class="highlight-pink">QUÁ TẢI</span> DỮ LIỆU</h2>
+          <p class="lead-text">Từ thời <strong>Free Fire, Liên Quân</strong> cho tới trùm cuối <strong>Roblox</strong> hiện tại — bộ đếm xin phép đầu hàng!</p>
+        </div>
+
+        <div class="stat-stack">
+          <div class="stat-card" id="statHours">
+            <div class="stat-label">Tổng số giờ cày game chung</div>
+            <div class="stat-val" id="valHours">0 giờ</div>
+          </div>
+
+          <div class="stat-card" id="statNights">
+            <div class="stat-label">Số đêm thức khuya chạy bo / cày map</div>
+            <div class="stat-val" id="valNights">0 đêm</div>
+          </div>
+
+          <div class="stat-card" id="statSync">
+            <div class="stat-label">Chỉ số hợp rơ của Tiến & Phú</div>
+            <div class="stat-val" id="valSync">0%</div>
+          </div>
+        </div>
+
+        <div class="duo-grid" style="margin-top:4px;">
+          <div class="duo-card" style="aspect-ratio:4/3;">
+            <img src="anh3.jpg" alt="Buổi tối" onerror="this.style.opacity='0.2'" />
+            <span>Chiến hữu mọi mặt trận</span>
+          </div>
+          <div class="duo-card" style="aspect-ratio:4/3;">
+            <img src="anh5.jpg" alt="Chở đi học" onerror="this.style.opacity='0.2'" />
+            <span>Cốt chở đi học</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: MEME DICTIONARY -->
+      <section class="slide theme-4" data-index="3">
+        <div>
+          <span class="eyebrow">TỪ ĐIỂN MẬT MÃ NỘI BỘ</span>
+          <h2 class="big-title">CHỈ 2 ĐỨA <span class="highlight-yellow">HIỂU NHAU</span></h2>
+          <p class="lead-text">Chạm vào từng từ khóa bên dưới để kiểm tra độ sát thương của hội thoại hàng ngày:</p>
+        </div>
+
+        <div class="meme-list">
+          <div class="meme-item" onclick="popMeme(this, 'Gâu gâu! Triệu hồi Phú ngay lập tức 🐶')">
+            <div>
+              <div class="meme-word">"Chú Phó" (Chó Phú)</div>
+              <div class="meme-desc">Danh xưng thân thương gọi mỗi khi cần réo tên</div>
+            </div>
+            <span>🔊</span>
+          </div>
+
+          <div class="meme-item" onclick="popMeme(this, 'Có mặt! Sẵn sàng lên kèo Roblox 🔥')">
+            <div>
+              <div class="meme-word">"Chó Tiến"</div>
+              <div class="meme-desc">Màn đáp trả công bằng không ai nợ ai</div>
+            </div>
+            <span>⚡</span>
+          </div>
+
+          <div class="meme-item" onclick="popMeme(this, 'Từ Nhật Tiến hóa thành Chó Tiên lúc nào không hay 😂')">
+            <div>
+              <div class="meme-word">"Chó Tiên"</div>
+              <div class="meme-desc">Pha chế tên từ "Tiến" sang "Tiên" đi vào lòng đất</div>
+            </div>
+            <span>✨</span>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap" style="aspect-ratio: 16/10; margin: 6px 0 0;">
+          <img src="anh7.jpg" alt="Selfie hai đứa" onerror="this.style.opacity='0.2'" />
+          <div class="photo-badge">
+            <span>Và 1001 câu cửa miệng không thể đếm nổi...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: SCHOOL MEMORIES -->
+      <section class="slide theme-5" data-index="4">
+        <div>
+          <span class="eyebrow">THANH XUÂN DỮ DỘI</span>
+          <h2 class="big-title">QUẬY BANH <span class="highlight-cyan">LỚP 8 LÊN LỚP 9</span></h2>
+          <p class="lead-text">Những pha tấu hài đi vào sử sách mà sau này nhắc lại vẫn cười xỉu.</p>
+        </div>
+
+        <div class="duo-grid">
+          <div class="duo-card">
+            <img src="anh6.jpg" alt="Đồng phục lớp" onerror="this.style.opacity='0.2'" />
+            <span>Đồng phục xanh trắng</span>
+          </div>
+          <div class="duo-card">
+            <img src="anh8.jpg" alt="Đợi thang máy" onerror="this.style.opacity='0.2'" />
+            <span>Biệt đội báo thủ</span>
+          </div>
+        </div>
+
+        <div class="glass-box">
+          <p style="font-size:13.5px;line-height:1.55;margin-bottom:8px;">
+            🔥 <strong>Hồi ức Lớp 8:</strong> Phi vụ huyền thoại <em>"lột đồ Phú, đè Phú ra giỡn cùng lũ bạn"</em> quậy tung cả lớp.
+          </p>
+          <p style="font-size:13.5px;line-height:1.55;">
+            ⚽ <strong>Ký ức Lớp 9:</strong> Những buổi chiều <em>đá banh cháy hết mình sau sân trường</em> cùng đám bạn — mệt rã rời nhưng vui không thể quên!
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: TAY NINH FOOD TOUR -->
+      <section class="slide theme-6" data-index="5">
+        <div>
+          <span class="eyebrow">OANH TẠC TÂY NINH</span>
+          <h2 class="big-title">ĐI KHẮP <span class="highlight-yellow">TÂY NINH</span> CÓ NHAU</h2>
+          <p class="lead-text">Từ rạp chiếu phim, công viên hóng gió cho tới những kèo ăn sập quán không lối thoát.</p>
+        </div>
+
+        <div class="duo-grid">
+          <div class="duo-card">
+            <img src="anh9.jpg" alt="Ăn bánh su kem" onerror="this.style.opacity='0.2'" />
+            <span>Bánh su kem vỉa hè</span>
+          </div>
+          <div class="duo-card">
+            <img src="anh10.jpg" alt="Ăn gà rán" onerror="this.style.opacity='0.2'" />
+            <span>Đại tiệc gà rán</span>
+          </div>
+        </div>
+
+        <div class="glass-box">
+          <div style="font-size:12px;font-weight:800;color:#fde047;margin-bottom:6px;">🎬 COMBO ĐI CHƠI BẤT BẠI</div>
+          <div class="chip-row">
+            <span class="chip">🎥 Xem phim</span>
+            <span class="chip">🌳 Công viên Tây Ninh</span>
+            <span class="chip">🍗 Gà rán</span>
+            <span class="chip">🍲 Ăn Buffet</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: FINAL TITLE AWARD -->
+      <section class="slide theme-7" data-index="6">
+        <div>
+          <span class="eyebrow">DANH HIỆU TỔNG KẾT 3 NĂM</span>
+          <h2 class="big-title">CHỨNG NHẬN <span class="highlight-lime">ĐỘC QUYỀN</span></h2>
+        </div>
+
+        <div class="award-trophy">
+          <div class="trophy-icon">🏆</div>
+          <div style="font-size:12px;font-weight:800;color:#fde047;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;">
+            CẶP BÀI TRÙNG HUYỀN THOẠI
+          </div>
+          <h3 style="font-size:23px;font-weight:900;line-height:1.22;margin-bottom:12px;">
+            SONG SÁT TÂY NINH:<br/>CHÚA TỂ CÀY ROBLOX &amp; THÁNH BÁO HỌC ĐƯỜNG
+          </h3>
+          <p style="font-size:13.5px;line-height:1.55;color:#e2e8f0;margin-bottom:14px;">
+            Trao tặng cho <strong>Nhật Tiến</strong> và <strong>Phú</strong> vì thành tích 3 năm sát cánh: trên game gánh nhau còng lưng, ngoài đời lầy lội không đối thủ, đi đâu cũng có mặt nhau.
+          </p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+            <div style="background:rgba(0,0,0,0.45);padding:8px 4px;border-radius:12px;">
+              <div style="font-weight:900;color:#1ed760;font-size:15px;">100/10</div>
+              <div style="font-size:10.5px;color:#cbd5e1;">Độ lầy lội</div>
+            </div>
+            <div style="background:rgba(0,0,0,0.45);padding:8px 4px;border-radius:12px;">
+              <div style="font-weight:900;color:#38bdf8;font-size:15px;">∞</div>
+              <div style="font-size:10.5px;color:#cbd5e1;">Độ ăn ý</div>
+            </div>
+            <div style="background:rgba(0,0,0,0.45);padding:8px 4px;border-radius:12px;">
+              <div style="font-weight:900;color:#facc15;font-size:15px;">VĨNH CỬU</div>
+              <div style="font-size:10.5px;color:#cbd5e1;">Tình anh em</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-hint">Còn 1 trang cuối dành riêng cho mày nè Phú 👉</div>
+      </section>
+
+      <!-- SLIDE 8: HEARTFELT MESSAGE + 10-PHOTO ARCHIVE -->
+      <section class="slide theme-8" data-index="7">
+        <div>
+          <span class="eyebrow">CHÚC MỪNG TRÒN 3 NĂM • 2024 – 2026+</span>
+          <h2 class="big-title">GỬI THẰNG BẠN THÂN <span class="highlight-lime">PHÚ</span></h2>
+        </div>
+
+        <div class="glass-box" style="padding:14px 15px;">
+          <p style="font-size:13.5px;line-height:1.6;color:#f8fafc;">
+            "3 năm không quá dài nhưng đủ để từ hai thằng nhóc lớp 8 nghịch ngợm trở thành anh em chí cốt của nhau. Cảm ơn mày vì đã luôn có mặt trong mọi kèo game thâu đêm, mọi buổi chiều đá banh sau sân trường, mọi lần tụ tập Ngân Trà, Peo hay lượn khắp Tây Ninh.<br/><br/>
+            Dù sau này lớn lên mỗi đứa có thêm nhiều ngã rẽ mới, mong anh em mình vẫn giữ nguyên cái chất lầy lội này — gọi một tiếng là có mặt, mãi là <strong>Chú Phó &amp; Chó Tiến</strong> không bao giờ phai!"
+          </p>
+          <div style="margin-top:8px;font-weight:800;font-size:12.5px;color:#1ed760;text-align:right;">
+            — Nhật Tiến —
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:11px;font-weight:800;color:#cbd5e1;margin-bottom:5px;">📸 BẤM VÀO TỪNG ẢNH ĐỂ PHÓNG TO (10 KHOẢNH KHẮC)</div>
+          <div class="mini-gallery" id="miniGallery"></div>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn-primary" onclick="launchConfetti()">🎉 Bắn pháo hoa</button>
+          <button class="btn-secondary" id="copyBtn" onclick="copyShareLink()">🔗 Chép link</button>
+          <button class="btn-secondary" onclick="goToSlide(0)">↺ Xem lại</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Kỷ niệm" />
+    <button class="lightbox-close">Đóng ảnh</button>
+  </div>
+
+  <script>
+    const totalSlides = 8;
+    let currentSlide = 0;
+    let counterTimer = null;
+
+    // Build progress bars
+    const progressBarsEl = document.getElementById('progressBars');
+    for (let i = 0; i < totalSlides; i++) {
+      const track = document.createElement('div');
+      track.className = 'bar-track';
+      const fill = document.createElement('div');
+      fill.className = 'bar-fill';
+      track.appendChild(fill);
+      progressBarsEl.appendChild(track);
+    }
+
+    // Build 10-photo gallery in Slide 8
+    const miniGalleryEl = document.getElementById('miniGallery');
+    for (let i = 1; i <= 10; i++) {
+      const div = document.createElement('div');
+      div.className = 'mini-thumb';
+      const img = document.createElement('img');
+      img.src = `anh${i}.jpg`;
+      img.alt = `Kỷ niệm ${i}`;
+      img.onerror = function() { this.style.opacity = '0.2'; };
+      div.onclick = (e) => {
+        e.stopPropagation();
+        openLightbox(`anh${i}.jpg`);
+      };
+      div.appendChild(img);
+      miniGalleryEl.appendChild(div);
+    }
+
+    function updateUI() {
+      const slides = document.querySelectorAll('.slide');
+      const tracks = document.querySelectorAll('.bar-track');
+
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === currentSlide);
+      });
+
+      tracks.forEach((t, idx) => {
+        const fill = t.querySelector('.bar-fill');
+        if (idx < currentSlide) {
+          t.classList.add('done');
+          fill.style.width = '100%';
+        } else if (idx === currentSlide) {
+          t.classList.remove('done');
+          fill.style.width = '100%';
+        } else {
+          t.classList.remove('done');
+          fill.style.width = '0%';
+        }
+      });
+
+      if (currentSlide === 2) {
+        startOverflowCounters();
+      } else {
+        stopOverflowCounters();
+      }
+
+      if (currentSlide === 7) {
+        launchConfetti();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+      currentSlide = index;
+      updateUI();
+    }
+
+    document.getElementById('tapRight').addEventListener('click', () => {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    });
+
+    document.getElementById('tapLeft').addEventListener('click', () => {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    });
+
+    // Overflow / Glitch Counter Animation on Slide 3
+    function startOverflowCounters() {
+      stopOverflowCounters();
+      const valHours = document.getElementById('valHours');
+      const valNights = document.getElementById('valNights');
+      const valSync = document.getElementById('valSync');
+      const cards = [
+        document.getElementById('statHours'),
+        document.getElementById('statNights'),
+        document.getElementById('statSync')
+      ];
+      cards.forEach(c => c.classList.remove('glitch-mode'));
+
+      let step = 0;
+      counterTimer = setInterval(() => {
+        step++;
+        if (step < 18) {
+          valHours.textContent = (step * 487).toLocaleString('vi-VN') + ' giờ...';
+          valNights.textContent = (step * 63).toLocaleString('vi-VN') + ' đêm...';
+          valSync.textContent = (step * 55555555).toLocaleString('vi-VN') + '%';
+        } else if (step < 28) {
+          cards.forEach(c => c.classList.add('glitch-mode'));
+          valHours.textContent = '999,999+ (KHÔNG ĐẾM XUỂ)';
+          valNights.textContent = 'ERR_OVERFLOW (CÀNG KHÔNG ĐẾM NỔI)';
+          valSync.textContent = '1,000,000,000% ⚠️ LỖI BỘ ĐẾM!';
+        } else {
+          valHours.textContent = '∞ GIỜ (BỘ ĐẾM ĐẦU HÀNG)';
+          valNights.textContent = '∞ ĐÊM THỨC KHUYA CÀY ROBLOX';
+          valSync.textContent = '1 TỶ % — QUÁ TẢI HỢP RƠ 💥';
+        }
+      }, 95);
+    }
+
+    function stopOverflowCounters() {
+      if (counterTimer) {
+        clearInterval(counterTimer);
+        counterTimer = null;
+      }
+    }
+
+    // Meme Pop Toast
+    function popMeme(el, msg) {
+      const desc = el.querySelector('.meme-desc');
+      const old = desc.dataset.orig || desc.textContent;
+      desc.dataset.orig = old;
+      desc.textContent = msg;
+      desc.style.color = '#1ed760';
+      setTimeout(() => {
+        desc.textContent = old;
+        desc.style.color = '#e2e8f0';
+      }, 2200);
+    }
+
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // Copy Link
+    function copyShareLink() {
+      navigator.clipboard.writeText(window.location.href);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✅ Đã chép!';
+      setTimeout(() => { btn.textContent = '🔗 Chép link'; }, 2000);
+    }
+
+    // Confetti Effect
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      const colors = ['#1ed760', '#facc15', '#ec4899', '#38bdf8', '#f97316', '#ffffff'];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 4,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * 360,
+        vrot: -6 + Math.random() * 12
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // Synthesized Chill Synth Beat (Web Audio API - no external file needed)
+    let audioCtx = null;
+    let isPlaying = false;
+    let beatInterval = null;
+
+    document.getElementById('audioToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const btn = e.currentTarget;
+      if (!isPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        btn.textContent = '🔊 Đang phát nhạc';
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00]
+        ];
+        let step = 0;
+        const playChord = () => {
+          if (!isPlaying) return;
+          const now = audioCtx.currentTime;
+          chords[step % chords.length].forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.035, now + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 1.45);
+          });
+          step++;
+        };
+        playChord();
+        beatInterval = setInterval(playChord, 1500);
+      } else {
+        isPlaying = false;
+        clearInterval(beatInterval);
+        btn.textContent = '🔇 Bật nhạc chill';
+      }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
